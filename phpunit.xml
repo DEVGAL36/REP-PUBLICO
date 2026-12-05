@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Configuração do PHPUnit: roda os testes unitários dos Models (pasta testes/unitarios). -->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="testes/unitarios/bootstrap.php"
+         colors="true"
+         testdox="true"
+         cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="Models">
+            <directory>testes/unitarios</directory>
+        </testsuite>
+    </testsuites>
+    <php>
+        <ini name="display_errors" value="On"/>
+    </php>
+</phpunit>

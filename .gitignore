@@ -1,2 +1,13 @@
-# Banco de dados local (é criado pelo instalar.php)
+# Banco de dados local (é criado pela página instalar.html)
 banco/
+
+# Dependências instaladas pelo Composer (PHPUnit)
+vendor/
+composer.lock
+.phpunit.cache/
+
+# Roteiro pessoal de entrega (fica só no PC, não vai para o GitHub)
+ROTEIRO-DE-ENTREGA.md
+
+# PHPUnit baixado pelo testar.bat
+ferramentas/

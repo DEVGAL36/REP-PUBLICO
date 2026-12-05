@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testes do front-end - Seu Cupcake</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #2b1d1a; }
+    h1 { font-size: 1.4rem; }
+    #resumo { font-weight: 700; padding: .6rem .8rem; border-radius: 6px; }
+    .passou { background: #e3f3e6; color: #1d5c2c; }
+    .falhou { background: #fbe4e4; color: #8a1c1c; }
+    li { margin: .2rem 0; font-family: ui-monospace, monospace; font-size: .9rem; }
+    li.ok::before { content: "OK      "; color: #1d5c2c; white-space: pre; }
+    li.erro::before { content: "FALHOU  "; color: #8a1c1c; white-space: pre; }
+  </style>
+</head>
+<!-- Testes das funções do js/comum.js (validação, formatação e segurança do front-end).
+     Como usar: abra este arquivo direto no navegador (duplo clique). Não precisa de servidor. -->
+<body data-sem-api>
+  <h1>Testes do front-end (js/comum.js)</h1>
+  <p id="resumo">Rodando...</p>
+  <ul id="lista"></ul>
+  <div id="caixaTeste" hidden></div>
+
+  <script src="../../js/comum.js"></script>
+  <script>
+    var acertos = 0;
+    var falhas = 0;
+    var lista = document.getElementById('lista');
+
+    // Mostra OK ou FALHOU na tela
+    function confere(descricao, condicao) {
+      var item = document.createElement('li');
+      item.className = condicao ? 'ok' : 'erro';
+      item.textContent = descricao;
+      lista.appendChild(item);
+      condicao ? acertos++ : falhas++;
+    }
+
+    // ---- esc(): proteção contra XSS ----
+    confere('esc troca < e > por entidades', esc('<script>') === '&lt;script&gt;');
+    confere('esc troca aspas e &', esc('"a" & \'b\'') === '&quot;a&quot; &amp; &#39;b&#39;');
+    confere('esc com null devolve texto vazio', esc(null) === '');
+    confere('esc com número devolve texto', esc(12) === '12');
+
+    // ---- dinheiro() ----
+    // toLocaleString usa um espaço especial (não separável) depois do R$
+    function semEspacoEspecial(texto) { return texto.replace(/ /g, ' '); }
+    confere('dinheiro(12.5) = "R$ 12,50"', semEspacoEspecial(dinheiro(12.5)) === 'R$ 12,50');
+    confere('dinheiro(1234.5) = "R$ 1.234,50"', semEspacoEspecial(dinheiro(1234.5)) === 'R$ 1.234,50');
+    confere('dinheiro("14.9") aceita texto', semEspacoEspecial(dinheiro('14.9')) === 'R$ 14,90');
+
+    // ---- dataBr() ----
+    confere('dataBr converte para dd/mm/aaaa hh:mm', dataBr('2026-12-04 15:30:00') === '04/12/2026 15:30');
+
+    // ---- voltarSeguro(): só volta para páginas do próprio site ----
+    confere('voltarSeguro aceita finalizar.html', voltarSeguro('finalizar.html') === 'finalizar.html');
+    confere('voltarSeguro aceita admin/index.html', voltarSeguro('admin/index.html') === 'admin/index.html');
+    confere('voltarSeguro recusa site externo', voltarSeguro('https://golpe.com') === 'index.html');
+    confere('voltarSeguro recusa //golpe.com', voltarSeguro('//golpe.com/x.html') === 'index.html');
+    confere('voltarSeguro recusa javascript:', voltarSeguro('javascript:alert(1)') === 'index.html');
+    confere('voltarSeguro recusa ../', voltarSeguro('../segredo.html') === 'index.html');
+    confere('voltarSeguro sem valor vai para index.html', voltarSeguro(null) === 'index.html');
+
+    // ---- validarCadastro(): mesmas regras do servidor ----
+    var certo = { nome: 'Ana', email: 'ana@teste.com', senha: '123456', confirmar: '123456' };
+    function com(mudanca) { return Object.assign({}, certo, mudanca); }
+    confere('cadastro certo não tem erro', validarCadastro(certo) === '');
+    confere('cadastro sem nome', validarCadastro(com({ nome: '' })) === 'Preencha todos os campos.');
+    confere('cadastro com e-mail inválido', validarCadastro(com({ email: 'ana' })) === 'Digite um e-mail válido.');
+    confere('cadastro com senha curta', validarCadastro(com({ senha: '123', confirmar: '123' })) === 'A senha precisa ter pelo menos 6 caracteres.');
+    confere('cadastro com senhas diferentes', validarCadastro(com({ confirmar: '000000' })) === 'As senhas não são iguais.');
+
+    // ---- mostrarAlerta() ----
+    var caixa = document.getElementById('caixaTeste');
+    mostrarAlerta(caixa, '<b>oi</b>', 'erro');
+    confere('mostrarAlerta mostra a caixa com a classe de erro', !caixa.hidden && caixa.className === 'alerta alerta-erro');
+    confere('mostrarAlerta não interpreta HTML (usa textContent)', caixa.textContent === '<b>oi</b>' && caixa.children.length === 0);
+    mostrarAlerta(caixa, '', 'erro');
+    confere('mostrarAlerta com texto vazio esconde a caixa', caixa.hidden === true);
+    mostrarAlerta(null, 'x');
+    confere('mostrarAlerta sem caixa não quebra a página', true);
+
+    var resumo = document.getElementById('resumo');
+    resumo.textContent = 'Resultado: ' + acertos + ' OK, ' + falhas + ' falhas';
+    resumo.className = falhas === 0 ? 'passou' : 'falhou';
+  </script>
+</body>
+</html>

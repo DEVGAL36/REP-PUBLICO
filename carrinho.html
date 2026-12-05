@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seu Cupcake: confeitaria artesanal com cupcakes feitos todos os dias. Peça pelo site.">
+  <title>Carrinho | Seu Cupcake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A7%81%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-cake-candles"></i></div>
+        <div class="logo-text">
+          <strong>SEU CUPCAKE</strong>
+          <span>Dark Gourmet</span>
+        </div>
+      </a>
+
+      <!-- Os links "Entrar", "Meus pedidos", "Admin" e "Sair" são colocados pelo js/comum.js -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="index.html#cardapio" class="nav-link">Cardápio</a>
+        <a href="index.html#sobre" class="nav-link">Sobre</a>
+        <a href="index.html#contato" class="nav-link">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="carrinho.html" class="cart-pill" id="sacola" aria-label="Carrinho com 0 itens">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>0</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="pagina">
+      <div class="container">
+        <h1>Meu Carrinho</h1>
+
+        <div id="alerta" class="alerta" role="alert" hidden></div>
+
+        <p id="carregando" class="vazio">Carregando o carrinho…</p>
+
+        <div id="carrinhoVazio" class="vazio" hidden>
+          <p>Seu carrinho está vazio.</p>
+          <a href="index.html#cardapio" class="btn btn-primary">Ver cardápio</a>
+        </div>
+
+        <div id="carrinhoCheio" hidden>
+          <div class="tabela-rolagem">
+            <table class="tabela tabela-carrinho">
+              <thead>
+                <tr>
+                  <th>Cupcake</th>
+                  <th>Preço</th>
+                  <th>Quantidade</th>
+                  <th>Subtotal</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="linhasCarrinho"></tbody>
+            </table>
+          </div>
+
+          <div class="total-carrinho">
+            <span>Total: <strong id="totalCarrinho">R$ 0,00</strong></span>
+            <div class="form-linha">
+              <a href="index.html#cardapio" class="btn btn-outline">Continuar comprando</a>
+              <a href="finalizar.html" class="btn btn-primary">Finalizar pedido</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        &copy; 2026 SEU CUPCAKE — Confeitaria Artesanal. Trabalho do curso de Engenharia de Software.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/comum.js"></script>
+  <script src="js/carrinho.js"></script>
+</body>
+</html>
